@@ -39,6 +39,8 @@ export default function RegisterPage() {
     setError('')
 
     // Make a POST request to our internal Next.js API route
+
+    //-----    the await function do a  request and the response is stored in the res variable    -----//
     const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' }, // Tell the server we are sending JSON data

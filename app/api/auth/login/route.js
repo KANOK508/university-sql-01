@@ -20,10 +20,12 @@ export async function POST(request) {
     'SELECT id, name, email, password, role FROM users WHERE email = ?',
     [email.toLowerCase().trim()]
   )
+//--- if this email exist --- that value store on the [rows] variable and if not exist the [rows] variable will be empty array ---//
+  //--if have this email in database but password is wrong it will return the same error message as if the email doesn't exist. This is a security best practice to prevent attackers from enumerating valid emails. --//
 
   // 4. Check if a user with that email actually exists in the database
   const user = rows[0]
-  if (!user) {
+  if (!user) {   // !user =  user is undefined, which means no user was found with that email or user is null or empty.. 
     // Return 401 Unauthorized. 
     // Security note: We use a generic error message ("Invalid email or password") so attackers can't guess which emails are registered.
     return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 })
